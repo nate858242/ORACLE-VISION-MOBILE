@@ -1,3 +1,5 @@
 export function measure(categories){if(!categories)return null;const b=Object.fromEntries(categories.map(x=>[x.categoryName,Math.max(0,Math.min(1,Number(x.score)||0))]));const p=(...keys)=>Math.round(100*keys.reduce((a,k)=>a+(b[k]||0),0)/keys.length);return {smile:p('mouthSmileLeft','mouthSmileRight'),frown:p('mouthFrownLeft','mouthFrownRight'),brow:p('browDownLeft','browDownRight'),browRaise:p('browInnerUp','browOuterUpLeft','browOuterUpRight'),jaw:p('jawOpen'),squint:p('eyeSquintLeft','eyeSquintRight'),blink:p('eyeBlinkLeft','eyeBlinkRight')};}
 export function fit(w,h,vw,vh){const s=Math.min(w/vw,h/vh);return {x:(w-vw*s)/2,y:(h-vh*s)/2,w:vw*s,h:vh*s};}
 export function blinkStep(s,eye){return {count:s.count+(!s.closed&&eye>.65?1:0),closed:eye>.65?true:eye<.3?false:s.closed};}
+export function interval(base,lat){return Math.max(base,Math.ceil(lat*1.5));}
+export function mediaURL(value){const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password)throw Error('Use a public HTTPS media URL.');return u.href;}
